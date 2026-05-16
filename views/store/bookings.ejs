@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Your Stay</title>
+  <link rel="stylesheet" href="/output.css" />
+</head>
+<body class="app-body">
+  <%- include('../partials/navbar') %>
+
+  <main class="form-page">
+    <section class="form-card">
+      <p class="eyebrow">Reservation</p>
+      <h1 class="form-title">Book your stay</h1>
+      <p class="form-subtitle">Confirm your details and travel dates before sending the booking to the host.</p>
+
+      <% if (typeof home !== 'undefined' && home) { %>
+        <div class="mt-6 rounded-lg border border-gray-200 bg-gray-50 p-4">
+          <p class="font-bold text-gray-900"><%= home.houseName %></p>
+          <p class="text-sm text-gray-500"><%= home.location %></p>
+          <p class="mt-2 price">₹<%= home.rate %> / night</p>
+        </div>
+      <% } %>
+
+      <form action="/booked" method="POST" class="form-stack">
+        <% if (typeof home !== 'undefined' && home) { %>
+          <input type="hidden" name="homeId" value="<%= home._id %>" />
+        <% } %>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Guest name</label>
+            <input id="name" class="input" type="text" name="name" required value="<%= user && user.firstName ? user.firstName + (user.lastName ? ' ' + user.lastName : '') : '' %>" placeholder="Enter guest name" />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" class="input" type="email" name="email" required value="<%= user && user.email ? user.email : '' %>" placeholder="you@example.com" />
+          </div>
+        </div>
+
+        <% if (typeof home === 'undefined' || !home) { %>
+          <div class="field">
+            <label for="homeId">Select home</label>
+            <select id="homeId" name="homeId" required class="select">
+              <% reghouse.forEach(home => { %>
+                <option value="<%= home._id %>"><%= home.houseName %> - <%= home.location %></option>
+              <% }) %>
+            </select>
+          </div>
+        <% } %>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="checkIn">Check in</label>
+            <input id="checkIn" class="input" type="date" name="checkIn" required />
+          </div>
+
+          <div class="field">
+            <label for="checkOut">Check out</label>
+            <input id="checkOut" class="input" type="date" name="checkOut" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Confirm booking</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

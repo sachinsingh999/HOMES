@@ -1,0 +1,9 @@
+<% if (errorMessages && errorMessages.length) { %>
+  <div class="error-box">
+    <ul>
+      <% errorMessages.forEach(err => { %>
+        <li><%= err %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>

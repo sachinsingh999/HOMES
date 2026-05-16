@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Server Error</title>
+  <link rel="stylesheet" href="/output.css" />
+</head>
+<body class="app-body">
+  <main class="auth-page">
+    <section class="form-card">
+      <p class="eyebrow">Error</p>
+      <h1 class="form-title">Something went wrong</h1>
+      <p class="form-subtitle">The request could not be completed right now.</p>
+      <div class="mt-5">
+        <%- include('partials/error') %>
+      </div>
+      <a href="/" class="btn btn-primary mt-6">Back to home</a>
+    </section>
+  </main>
+</body>
+</html>

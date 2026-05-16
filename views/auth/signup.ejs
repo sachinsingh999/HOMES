@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signup</title>
+  <link rel="stylesheet" href="/output.css" />
+</head>
+<body class="app-body">
+  <%- include('../partials/navbar') %>
+
+  <main class="form-page">
+    <section class="form-card">
+      <p class="eyebrow">Start here</p>
+      <h1 class="form-title">Create your account</h1>
+      <p class="form-subtitle">Choose guest access to book stays, or host access to list homes.</p>
+
+      <form action="/signup" method="POST" class="form-stack" novalidate>
+        <%- include('../partials/error') %>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="firstName">First name</label>
+            <input id="firstName" class="input" name="firstName" type="text" required value="<%= oldInput.firstName ? oldInput.firstName : '' %>" placeholder="Jane" />
+          </div>
+
+          <div class="field">
+            <label for="lastName">Last name</label>
+            <input id="lastName" class="input" name="lastName" type="text" required value="<%= oldInput ? oldInput.lastName : '' %>" placeholder="Doe" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" class="input" name="email" type="email" required value="<%= oldInput ? oldInput.email : '' %>" placeholder="you@example.com" />
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" class="input" name="password" type="password" required placeholder="Create a password" />
+            <p class="mt-2 text-xs text-gray-500">Use 8+ characters with uppercase, lowercase, number, and symbol.</p>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" class="input" name="confirmPassword" type="password" required placeholder="Re-enter password" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="userType">Account type</label>
+          <select id="userType" name="userType" required class="select">
+            <option value="">Select account type</option>
+            <option value="guest" <%= oldInput?.userType === 'guest' ? 'selected' : '' %>>Guest</option>
+            <option value="host" <%= oldInput?.userType === 'host' ? 'selected' : '' %>>Host</option>
+          </select>
+        </div>
+
+        <label class="flex items-center gap-2 text-sm text-gray-600">
+          <input type="checkbox" name="terms" required class="h-4 w-4" />
+          I agree to the <a href="/terms" class="muted-link">terms and conditions</a>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+      </form>
+
+      <p class="mt-5 text-center text-sm text-gray-600">
+        Already have an account?
+        <a href="/login" class="muted-link">Login</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

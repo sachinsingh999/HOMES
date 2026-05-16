@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings</title>
+  <link rel="stylesheet" href="/output.css" />
+</head>
+<body class="app-body">
+  <%- include('../partials/navbar') %>
+
+  <main class="app-shell page-section">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Trips</p>
+        <h1 class="page-title">My bookings</h1>
+        <p class="page-subtitle">Track your upcoming stays and review the homes you have reserved.</p>
+      </div>
+      <span class="pill"><%= bookings.length %> bookings</span>
+    </header>
+
+    <% if(bookings.length === 0){ %>
+      <div class="empty-state">
+        You have not booked any homes yet.
+        <div class="mt-4"><a href="/home" class="btn btn-primary">Explore homes</a></div>
+      </div>
+    <% } else { %>
+      <section class="booking-grid">
+        <% bookings.forEach(b => { %>
+          <article class="home-card">
+            <img src="/<%= b.home.photo %>" alt="<%= b.home.houseName %>" class="home-card-image" />
+            <div class="home-card-body">
+              <div>
+                <h2 class="home-title"><%= b.home.houseName %></h2>
+                <p class="mt-1 text-sm text-gray-500"><%= b.home.location %></p>
+              </div>
+              <div class="meta-row">
+                <span class="pill">Booked</span>
+                <span class="price">₹<%= b.home.rate %> / night</span>
+              </div>
+              <div class="info-list mt-2">
+                <p><b>Check in:</b> <%= b.checkIn.toDateString() %></p>
+                <p><b>Check out:</b> <%= b.checkOut.toDateString() %></p>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </section>
+    <% } %>
+  </main>
+</body>
+</html>

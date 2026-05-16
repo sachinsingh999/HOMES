@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= home.houseName %></title>
+  <link rel="stylesheet" href="/output.css" />
+</head>
+<body class="app-body">
+  <%- include('../partials/navbar') %>
+
+  <main class="app-shell page-section">
+    <a href="/home" class="muted-link">Back to homes</a>
+
+    <section class="detail-layout mt-6">
+      <div>
+        <img src="/<%= home.photo %>" alt="<%= home.houseName %>" class="detail-image" />
+      </div>
+
+      <article class="card card-pad">
+        <p class="eyebrow">Home details</p>
+        <h1 class="page-title"><%= home.houseName %></h1>
+        <p class="page-subtitle"><%= home.location %></p>
+
+        <div class="meta-row mt-6">
+          <span class="pill">Rating <%= home.rating %></span>
+          <span class="pill">Guest ready</span>
+        </div>
+
+        <p class="mt-6 text-2xl price">₹<%= home.rate %> / night</p>
+
+        <div class="card-actions mt-6">
+          <a href="/bookings/<%= home._id %>" class="btn btn-primary btn-block">Book this home</a>
+        </div>
+        <div class="mt-3">
+          <%- include('../partials/favourite', { home: home }) %>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

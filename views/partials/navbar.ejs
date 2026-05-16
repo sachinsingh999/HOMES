@@ -1,0 +1,37 @@
+<nav class="topbar">
+  <div class="app-shell topbar-inner">
+    <a href="/" class="brand">
+      <img src="/logo.svg" alt="Endless Era Homes" class="brand-logo" />
+      <span>
+        <span class="brand-title">Endless Era Homes</span>
+        <span class="brand-subtitle">Curated stays and trusted hosting</span>
+      </span>
+    </a>
+
+    <div class="nav-links">
+      <% if (isLoggedIn) { %>
+        <% if (user && user.userType === 'guest') { %>
+          <a href="/home" class="nav-link">Homes</a>
+          <a href="/favourites" class="nav-link">Favourites</a>
+          <a href="/bookings" class="nav-link">Book a Stay</a>
+          <a href="/booked" class="nav-link">My Bookings</a>
+        <% } else { %>
+          <a href="/host/add-home" class="nav-link">Add Home</a>
+          <a href="/host/host-home" class="nav-link">My Homes</a>
+          <a href="/host/bookings" class="nav-link">Bookings</a>
+        <% } %>
+      <% } %>
+    </div>
+
+    <div class="auth-actions">
+      <% if(!isLoggedIn) { %>
+        <a href="/login" class="btn btn-secondary">Login</a>
+        <a href="/signup" class="btn btn-primary">Sign up</a>
+      <% } else { %>
+        <form action="/logout" method="POST">
+          <button type="submit" class="btn btn-danger">Logout</button>
+        </form>
+      <% } %>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= editing ? "Edit Home" : "Add Home" %></title>
+  <link rel="stylesheet" href="/output.css" />
+</head>
+<body class="app-body">
+  <%- include('../partials/navbar') %>
+
+  <main class="form-page">
+    <section class="form-card">
+      <p class="eyebrow">Listing setup</p>
+      <h1 class="form-title"><%= editing ? "Edit your home" : "Add a new home" %></h1>
+      <p class="form-subtitle">Keep the listing details clear so guests can make decisions quickly.</p>
+
+      <form action="/host/<%= editing ? 'edit-home' : 'add-home' %>" method="POST" enctype="multipart/form-data" class="form-stack">
+        <% if(editing) { %>
+          <input type="hidden" name="id" value="<%= home._id %>" />
+        <% } %>
+
+        <div class="field">
+          <label for="houseName">House name</label>
+          <input id="houseName" class="input" type="text" name="houseName" value="<%= editing ? home.houseName : '' %>" placeholder="Modern apartment near city center" required />
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="rating">Rating</label>
+            <input id="rating" class="input" type="number" name="rating" value="<%= editing ? home.rating : '' %>" step="0.1" min="1" max="5" placeholder="4.8" required />
+          </div>
+
+          <div class="field">
+            <label for="rate">Price per night</label>
+            <input id="rate" class="input" type="number" name="rate" value="<%= editing ? home.rate : '' %>" placeholder="2500" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="location">Location</label>
+          <input id="location" class="input" type="text" name="location" value="<%= editing ? home.location : '' %>" placeholder="Jaipur, Rajasthan" required />
+        </div>
+
+        <div class="field">
+          <label for="photo">Home photo</label>
+          <input id="photo" class="input" type="file" name="photo" accept="image/*" <%= editing ? '' : 'required' %> />
+          <% if(editing) { %>
+            <p class="mt-2 text-xs text-gray-500">Leave empty to keep the current photo.</p>
+          <% } %>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block"><%= editing ? "Update listing" : "Create listing" %></button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

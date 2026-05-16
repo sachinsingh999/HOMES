@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host Bookings</title>
+  <link rel="stylesheet" href="/output.css" />
+</head>
+<body class="app-body">
+  <%- include('../partials/navbar') %>
+
+  <main class="app-shell page-section">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Host bookings</p>
+        <h1 class="page-title">Bookings on your homes</h1>
+        <p class="page-subtitle">Only reservations for homes you own appear here, including guest contact details.</p>
+      </div>
+      <span class="pill"><%= bookings.length %> reservations</span>
+    </header>
+
+    <% if(bookings.length === 0){ %>
+      <div class="empty-state">No one has booked your homes yet.</div>
+    <% } else { %>
+      <section class="booking-grid">
+        <% bookings.forEach(b => { %>
+          <article class="booking-card">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h2 class="home-title"><%= b.home.houseName %></h2>
+                <p class="text-sm text-gray-500"><%= b.home.location %></p>
+              </div>
+              <span class="pill">Booked</span>
+            </div>
+
+            <hr class="my-4 border-gray-200" />
+
+            <div class="info-list">
+              <p><b>Guest:</b> <%= b.name || (b.user.firstName + ' ' + (b.user.lastName || '')) %></p>
+              <p><b>Account:</b> <%= b.user.firstName %> <%= b.user.lastName || '' %></p>
+              <p><b>Email:</b> <%= b.email || b.user.email %></p>
+              <p><b>Booked on:</b> <%= b.createdAt.toDateString() %></p>
+              <p><b>Check in:</b> <%= b.checkIn.toDateString() %></p>
+              <p><b>Check out:</b> <%= b.checkOut.toDateString() %></p>
+            </div>
+          </article>
+        <% }) %>
+      </section>
+    <% } %>
+  </main>
+</body>
+</html>

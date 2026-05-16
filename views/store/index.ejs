@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Endless Era Homes</title>
+  <link rel="stylesheet" href="/output.css" />
+</head>
+<body class="app-body">
+  <%- include('../partials/navbar') %>
+
+  <main class="app-shell page-section">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Featured stays</p>
+        <h1 class="page-title">Find a stay that feels ready for you.</h1>
+        <p class="page-subtitle">Browse comfortable homes listed by local hosts, compare essentials quickly, and book with confidence.</p>
+      </div>
+      <span class="pill"><%= reghouse.length %> homes available</span>
+    </header>
+
+    <% if(reghouse.length === 0){ %>
+      <div class="empty-state">No homes are available yet.</div>
+    <% } else { %>
+      <section class="home-grid">
+        <% reghouse.forEach(home => { %>
+          <article class="home-card">
+            <img src="/<%= home.photo %>" alt="<%= home.houseName %>" class="home-card-image" />
+            <div class="home-card-body">
+              <div>
+                <h2 class="home-title"><%= home.houseName %></h2>
+                <p class="mt-1 text-sm text-gray-500"><%= home.location %></p>
+              </div>
+              <div class="meta-row">
+                <span class="pill">Rating <%= home.rating %></span>
+                <span class="pill">Verified host</span>
+              </div>
+              <p class="price">₹<%= home.rate %> / night</p>
+              <div class="card-actions">
+                <a href="/home/<%= home._id %>" class="btn btn-secondary btn-block">Details</a>
+                <a href="/bookings/<%= home._id %>" class="btn btn-primary btn-block">Book</a>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </section>
+    <% } %>
+  </main>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Favourites</title>
+  <link rel="stylesheet" href="/output.css" />
+</head>
+<body class="app-body">
+  <%- include('../partials/navbar') %>
+
+  <main class="app-shell page-section">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Saved homes</p>
+        <h1 class="page-title">Your favourites</h1>
+        <p class="page-subtitle">Keep your shortlist tidy while you compare homes for your next stay.</p>
+      </div>
+      <span class="pill"><%= filteredHomes.length %> saved</span>
+    </header>
+
+    <% if(filteredHomes.length === 0){ %>
+      <div class="empty-state">
+        No favourites added yet.
+        <div class="mt-4"><a href="/home" class="btn btn-primary">Browse homes</a></div>
+      </div>
+    <% } else { %>
+      <section class="home-grid">
+        <% filteredHomes.forEach(home => { %>
+          <article class="home-card">
+            <img src="/<%= home.photo %>" alt="<%= home.houseName %>" class="home-card-image" />
+            <div class="home-card-body">
+              <div>
+                <h2 class="home-title"><%= home.houseName %></h2>
+                <p class="mt-1 text-sm text-gray-500"><%= home.location %></p>
+              </div>
+              <div class="meta-row">
+                <span class="pill">Rating <%= home.rating %></span>
+                <span class="price">₹<%= home.rate %> / night</span>
+              </div>
+              <a href="/bookings/<%= home._id %>" class="btn btn-primary btn-block">Book now</a>
+              <form action="/favourites/delete/<%= home._id %>" method="POST">
+                <button type="submit" class="btn btn-danger btn-block">Remove</button>
+              </form>
+            </div>
+          </article>
+        <% }) %>
+      </section>
+    <% } %>
+  </main>
+</body>
+</html>

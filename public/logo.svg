@@ -1,0 +1,9 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Endless Era Homes logo</title>
+  <desc id="desc">A teal home mark with a golden infinity path.</desc>
+  <rect x="3" y="3" width="42" height="42" rx="12" fill="#0F766E"/>
+  <path d="M13.5 24.2L24 15.2L34.5 24.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 23.8V33H31V23.8" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 33V27H27V33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.5 15.3C15.2 11.6 19.4 11.6 22.1 15.3C24.8 19 29 19 31.7 15.3C29 11.6 24.8 11.6 22.1 15.3C19.4 19 15.2 19 12.5 15.3Z" stroke="#FBBF24" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

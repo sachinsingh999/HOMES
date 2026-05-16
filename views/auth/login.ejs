@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="stylesheet" href="/output.css" />
+</head>
+<body class="app-body">
+  <%- include('../partials/navbar') %>
+
+  <main class="auth-page">
+    <section class="form-card">
+      <p class="eyebrow">Welcome back</p>
+      <h1 class="form-title">Login to your account</h1>
+      <p class="form-subtitle">Manage bookings, saved homes, and hosting from one place.</p>
+
+      <form action="/login" method="POST" class="form-stack">
+        <%- include('../partials/error') %>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" class="input" type="email" name="email" required value="<%= oldInput?.email || '' %>" placeholder="you@example.com" />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" class="input" type="password" name="password" required placeholder="Enter your password" />
+        </div>
+
+        <div class="flex items-center justify-between text-sm text-gray-600">
+          <label class="flex items-center gap-2">
+            <input type="checkbox" class="h-4 w-4" />
+            Remember me
+          </label>
+          <a href="/forgot-password" class="muted-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </form>
+
+      <p class="mt-5 text-center text-sm text-gray-600">
+        New to Endless Era Homes?
+        <a href="/signup" class="muted-link">Create an account</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
